@@ -1,0 +1,903 @@
+
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPU GeoLab - سیستم مدیریت زمین‌شناسی</title>
+    
+    <!-- فونت Vazir -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet" type="text/css" />
+    
+    <style>
+        /* استایل اصلی */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazir', 'B Nazanin', 'Tahoma', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        /* هدر */
+        .header {
+            background: linear-gradient(135deg, #1a5fb4, #2e86de);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Vazir', Tahoma, sans-serif;
+            font-weight: bold;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        /* سوئیچر زبان */
+        .language-switcher {
+            background: #34495e;
+            padding: 1rem;
+            text-align: center;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .lang-btn {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Vazir', Tahoma, sans-serif;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .lang-btn.active {
+            background: #1a5fb4;
+            transform: scale(1.05);
+        }
+
+        .lang-btn:hover {
+            background: #1a5fb4;
+        }
+
+        /* ناوبری */
+        .nav {
+            background: #2c3e50;
+            padding: 1rem;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: #34495e;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .nav-btn:hover {
+            background: #1a5fb4;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: #1a5fb4;
+            box-shadow: 0 4px 15px rgba(26, 95, 180, 0.4);
+        }
+
+        /* محتوای اصلی */
+        .main-content {
+            padding: 2rem;
+            min-height: 500px;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section h2 {
+            color: #1a5fb4;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eee;
+            font-family: 'Vazir', Tahoma, sans-serif;
+            font-size: 1.8rem;
+        }
+
+        .section h3 {
+            color: #2c3e50;
+            margin: 1.5rem 0 1rem;
+            font-family: 'Vazir', Tahoma, sans-serif;
+            font-size: 1.4rem;
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-family: 'Vazir', Tahoma, sans-serif;
+            text-align: justify;
+        }
+
+        .section ul {
+            margin-right: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .section li {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            font-family: 'Vazir', Tahoma, sans-serif;
+            line-height: 1.7;
+        }
+
+        /* کارت‌های مزایا */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .benefit-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #1a5fb4;
+            transition: transform 0.3s ease;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .benefit-card:hover {
+            transform: translateX(10px);
+        }
+
+        .benefit-card h3 {
+            color: #1a5fb4;
+            margin-bottom: 0.5rem;
+            font-family: 'Vazir', Tahoma, sans-serif;
+            font-size: 1.3rem;
+        }
+
+        .benefit-card p {
+            font-family: 'Vazir', Tahoma, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* کارت‌های قوانین */
+        .policy-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-right: 4px solid #e74c3c;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .policy-card h3 {
+            color: #e74c3c;
+            margin-bottom: 1rem;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-right: 4px solid #f39c12;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .warning-box h4 {
+            color: #e67e22;
+            margin-bottom: 0.5rem;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        /* دکمه‌ها */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .action-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .btn-primary {
+            background: #1a5fb4;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .btn-warning {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* فوتر */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+
+        .footer p {
+            font-family: 'Vazir', Tahoma, sans-serif;
+            margin: 0.5rem 0;
+        }
+
+        /* انیمیشن */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* رسپانسیو */
+        @media (max-width: 768px) {
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 200px;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+            }
+        }
+
+        /* استایل برای متن‌های چندزبانه */
+        [data-lang] {
+            font-family: 'Vazir', Tahoma, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- هدر -->
+        <header class="header">
+            <h1 data-lang="fa">KPU GeoLab</h1>
+            <p data-lang="fa">آزمایشگاه دیجیتالی زمین‌شناسی و معادن</p>
+            <p data-lang="fa">پوهنتون پولی‌تخنیک کابل</p>
+        </header>
+
+        <!-- سوئیچر زبان -->
+        <div class="language-switcher">
+            <button class="lang-btn active" onclick="changeLanguage('fa')">دری</button>
+            <button class="lang-btn" onclick="changeLanguage('ps')">پشتو</button>
+            <button class="lang-btn" onclick="changeLanguage('en')">English</button>
+        </div>
+
+        <!-- ناوبری -->
+        <nav class="nav">
+            <div class="nav-buttons">
+                <button class="nav-btn active" data-section="home" data-lang="fa">صفحه اصلی</button>
+                <button class="nav-btn" data-section="about" data-lang="fa">در مورد ما</button>
+                <button class="nav-btn" data-section="objectives" data-lang="fa">اهداف پروژه</button>
+                <button class="nav-btn" data-section="benefits" data-lang="fa">مزایای پروژه</button>
+                <button class="nav-btn" data-section="resources" data-lang="fa">منابع و امکانات</button>
+                <button class="nav-btn" data-section="copyright" data-lang="fa">قوانین و کپی‌رایت</button>
+                <button class="nav-btn" data-section="contact" data-lang="fa">تماس با ما</button>
+            </div>
+        </nav>
+
+        <!-- محتوای اصلی -->
+        <main class="main-content">
+            <!-- صفحه اصلی -->
+            <section id="home" class="section active">
+                <h2 data-lang="fa">به KPU GeoLab خوش آمدید</h2>
+                <p data-lang="fa">پروژه KPU GeoLab یک ابتکار دیجیتالی و علمی است که با هدف ایجاد یک مرکز آنلاین برای معلومات، آموزش و تحقیق در بخش زمین‌شناسی و معادن ایجاد شده است.</p>
+                <p data-lang="fa">این سیستم به عنوان یک پلتفورم جامع، دسترسی به داده‌های زمین‌شناسی، منابع معدنی و تحقیقات علمی را برای محصلین، استادان و پژوهشگران فراهم می‌کند.</p>
+                
+                <div class="action-buttons">
+                    <button class="action-btn btn-primary" onclick="showSection('about')">
+                        <span data-lang="fa">شروع کنید</span>
+                    </button>
+                    <button class="action-btn btn-secondary" onclick="downloadBrochure()">
+                        <span data-lang="fa">دانلود بروشور</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- بخش درباره ما -->
+            <section id="about" class="section">
+                <h2 data-lang="fa">در مورد ما</h2>
+                <p data-lang="fa">پروژه KPU GeoLab یک ابتکار دیجیتالی و علمی است که با هدف ایجاد یک مرکز آنلاین برای معلومات، آموزش و تحقیق در بخش زمین‌شناسی و معادن ایجاد شده است.</p>
+                <p data-lang="fa">این وب‌سایت نمایانگر تلاش پوهنتون پولی‌تخنیک برای نوسازی علمی و دیجیتالی‌سازی آموزش عالی در افغانستان است.</p>
+                
+                <h3 data-lang="fa">ماموریت ما</h3>
+                <p data-lang="fa">ایجاد یک مرکز دیجیتالی جامع برای دسترسی آسان به اطلاعات زمین‌شناسی و معدنی افغانستان</p>
+                
+                <div class="action-buttons">
+                    <button class="action-btn btn-primary" onclick="showSection('objectives')">
+                        <span data-lang="fa">اهداف پروژه</span>
+                    </button>
+                    <button class="action-btn btn-secondary" onclick="showSection('home')">
+                        <span data-lang="fa">بازگشت به خانه</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- بخش اهداف -->
+            <section id="objectives" class="section">
+                <h2 data-lang="fa">اهداف پروژه</h2>
+                <p data-lang="fa">اهداف اصلی پروژه KPU GeoLab عبارتند از:</p>
+                
+                <ul>
+                    <li data-lang="fa">فراهم‌سازی منابع آموزشی و تحقیقی برای محصلین و استادان</li>
+                    <li data-lang="fa">معرفی دست‌آوردهای علمی فاکولته زمین‌شناسی</li>
+                    <li data-lang="fa">ایجاد پایگاه معلومات زمین‌شناسی و معدنی افغانستان</li>
+                    <li data-lang="fa">تسهیل آموزش دیجیتالی و دسترسی به منابع علمی</li>
+                    <li data-lang="fa">ارتقای سطح تحقیقات علمی در بخش زمین‌شناسی</li>
+                    <li data-lang="fa">ایجاد همکاری‌های علمی با نهادهای بین‌المللی</li>
+                </ul>
+                
+                <div class="action-buttons">
+                    <button class="action-btn btn-primary" onclick="showSection('benefits')">
+                        <span data-lang="fa">مزایای پروژه</span>
+                    </button>
+                    <button class="action-btn btn-secondary" onclick="showSection('about')">
+                        <span data-lang="fa">بازگشت</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- بخش مزایا -->
+            <section id="benefits" class="section">
+                <h2 data-lang="fa">مزایای پروژه</h2>
+                <p data-lang="fa">پروژه KPU GeoLab مزایای متعددی برای جامعه علمی و ملی دارد:</p>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <h3 data-lang="fa">ارزش ملی</h3>
+                        <p data-lang="fa">سازمان‌دهی معلومات زمین‌شناسی افغاستان و ایجاد پایگاه داده ملی</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <h3 data-lang="fa">اعتبار آکادمیک</h3>
+                        <p data-lang="fa">تقویت جایگاه پوهنتون در سطح منطقه و جهان از طریق تحقیقات علمی</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <h3 data-lang="fa">تحقیقات مشترک</h3>
+                        <p data-lang="fa">ایجاد زمینه همکاری علمی با نهادهای بین‌المللی و مراکز تحقیقاتی</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <h3 data-lang="fa">تحول دیجیتالی</h3>
+                        <p data-lang="fa">مدرن‌سازی آموزش و تحقیق از طریق فناوری‌های دیجیتال</p>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn btn-primary" onclick="showSection('resources')">
+                        <span data-lang="fa">مشاهده منابع</span>
+                    </button>
+                    <button class="action-btn btn-secondary" onclick="showSection('objectives')">
+                        <span data-lang="fa">بازگشت</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- بخش منابع -->
+            <section id="resources" class="section">
+                <h2 data-lang="fa">منابع و امکانات</h2>
+                <p data-lang="fa">در این بخش منابع آموزشی و تحقیقاتی در دسترس قرار خواهد گرفت:</p>
+                
+                <ul>
+                    <li data-lang="fa">کتاب‌ها و مقالات علمی زمین‌شناسی</li>
+                    <li data-lang="fa">نقشه‌های زمین‌شناسی دیجیتال</li>
+                    <li data-lang="fa">داده‌های معدنی و ژئوشیمیایی</li>
+                    <li data-lang="fa">گزارش‌های تحقیقاتی</li>
+                    <li data-lang="fa">ابزارهای تحلیل داده‌های زمین‌شناسی</li>
+                </ul>
+                
+                <div class="action-buttons">
+                    <button class="action-btn btn-primary" onclick="loadResources()">
+                        <span data-lang="fa">بارگذاری منابع</span>
+                    </button>
+                    <button class="action-btn btn-secondary" onclick="showSection('benefits')">
+                        <span data-lang="fa">بازگشت</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- بخش قوانین و کپی‌رایت -->
+            <section id="copyright" class="section">
+                <h2 data-lang="fa">قوانین و حقوق کپی‌رایت</h2>
+                <p data-lang="fa">رعایت حقوق مالکیت فکری و قوانین کپی‌رایت برای تمام کاربران سیستم الزامی است.</p>
+                
+                <div class="policy-card">
+                    <h3 data-lang="fa">مالکیت فکری آثار علمی</h3>
+                    <p data-lang="fa">کلیه آثار علمی تولید شده در چارچوب این سیستم تحت حمایت قوانین مالکیت فکری قرار دارند:</p>
+                    <ul>
+                        <li data-lang="fa">مقالات و تحقیقات منتشر شده</li>
+                        <li data-lang="fa">نقشه‌ها و داده‌های زمین‌شناسی</li>
+                        <li data-lang="fa">نرم‌افزارها و ابزارهای توسعه داده شده</li>
+                        <li data-lang="fa">بانک‌های اطلاعاتی و مجموعه داده‌ها</li>
+                        <li data-lang="fa">مستندات و راهنماهای آموزشی</li>
+                    </ul>
+                </div>
+
+                <div class="policy-card">
+                    <h3 data-lang="fa">قوانین استفاده از منابع</h3>
+                    <p data-lang="fa">استفاده از منابع موجود در این سیستم مشروط به رعایت شرایط زیر است:</p>
+                    <ul>
+                        <li data-lang="fa">ذکر منبع در هرگونه استفاده</li>
+                        <li data-lang="fa">عدم استفاده تجاری بدون مجوز</li>
+                        <li data-lang="fa">عدم تغییر یا تحریف محتوا</li>
+                        <li data-lang="fa">رعایت حریم خصوصی اطلاعات</li>
+                        <li data-lang="fa">پایبندی به اخلاق علمی</li>
+                    </ul>
+                </div>
+
+                <div class="policy-card">
+                    <h3 data-lang="fa">سیاست انتشار و اشتراک‌گذاری</h3>
+                    <p data-lang="fa">انتشار و اشتراک‌گذاری نتایج تحقیقات باید مطابق با سیاست‌های زیر انجام شود:</p>
+                    <ul>
+                        <li data-lang="fa">اخذ مجوز از نویسندگان اصلی</li>
+                        <li data-lang="fa">رعایت حقوق ناشران</li>
+                        <li data-lang="fa">ذکر کامل مراجع و منابع</li>
+                        <li data-lang="fa">رعایت پروتکل‌های اخلاق پژوهش</li>
+                        <li data-lang="fa">افشای تعارض منافع احتمالی</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h4 data-lang="fa">هشدار مهم!</h4>
+                    <p data-lang="fa">تخلف از قوانین کپی‌رایت و سرقت علمی می‌تواند منجر به محرومیت از سیستم، اقدامات انضباطی و پیگرد قانونی شود.</p>
+                </div>
+
+                <div class="policy-card">
+                    <h3 data-lang="fa">مجازات‌های تخلف</h3>
+                    <p data-lang="fa">در صورت تخلف از قوانین، مجازات‌های زیر اعمال خواهد شد:</p>
+                    <ul>
+                        <li data-lang="fa">تعلیق دسترسی به سیستم</li>
+                        <li data-lang="fa">ابطال نتایج تحقیقات</li>
+                        <li data-lang="fa">گزارش به مراجع ذیصلاح</li>
+                        <li data-lang="fa">پیگرد قانونی</li>
+                        <li data-lang="fa">جبران خسارات مالی و معنوی</li>
+                    </ul>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn btn-warning" onclick="showSection('contact')">
+                        <span data-lang="fa">گزارش تخلف</span>
+                    </button>
+                    <button class="action-btn btn-secondary" onclick="showSection('resources')">
+                        <span data-lang="fa">بازگشت</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- بخش تماس -->
+            <section id="contact" class="section">
+                <h2 data-lang="fa">تماس با ما</h2>
+                <p data-lang="fa"> پوهنځی  جیولوجی معدن – پوهنتون پولی‌تخنیک کابل</p>
+                
+                <h3 data-lang="fa">اطلاعات تماس:</h3>
+                <ul>
+                    <li data-lang="fa">آدرس: کابل، افغانستان</li>
+                    <li data-lang="fa">ایمیل: geolab@kpu.edu.af</li>
+                    <li data-lang="fa">تلفن: ۰۷۷۰۱۲۳۴۵۶</li>
+                </ul>
+
+                <div class="policy-card">
+                    <h3 data-lang="fa">کمیته نظارت بر اخلاق علمی</h3>
+                    <p data-lang="fa">برای گزارش تخلفات علمی و کپی‌رایت می‌توانید با کمیته نظارت تماس بگیرید:</p>
+                    <ul>
+                        <li data-lang="fa">ایمیل: ethics@kpu.edu.af</li>
+                        <li data-lang="fa">تلفن: ۰۷۷۰۱۲۳۴۵۷</li>
+                        <li data-lang="fa">ساعات کاری: شنبه تا چهارشنبه ۸:۰۰-۱۶:۰۰</li>
+                    </ul>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn btn-primary" onclick="sendMessage()">
+                        <span data-lang="fa">ارسال پیام</span>
+                    </button>
+                    <button class="action-btn btn-secondary" onclick="showSection('home')">
+                        <span data-lang="fa">صفحه اصلی</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- فوتر -->
+        <footer class="footer">
+            <p data-lang="fa">فاکولتهٔ زمین‌شناسی و معادن – پوهنتون پولی‌تخنیک کابل</p>
+            <p data-lang="fa">© 2024 KPU GeoLab - تمام حقوق محفوظ است</p>
+            <p data-lang="fa">استفاده از مطالب این سایت تنها با ذکر منبع مجاز است</p>
+        </footer>
+    </div>
+
+    <script>
+        // دیکشنری ترجمه‌ها
+        const translations = {
+            'fa': {
+                // هدر
+                'KPU GeoLab': 'KPU GeoLab',
+                'آزمایشگاه دیجیتالی زمین‌شناسی و معادن': 'آزمایشگاه دیجیتالی زمین‌شناسی و معادن',
+                'پوهنتون پولی‌تخنیک کابل': 'پوهنتون پولی‌تخنیک کابل',
+                
+                // ناوبری
+                'صفحه اصلی': 'صفحه اصلی',
+                'در مورد ما': 'در مورد ما',
+                'اهداف پروژه': 'اهداف پروژه',
+                'مزایای پروژه': 'مزایای پروژه',
+                'منابع و امکانات': 'منابع و امکانات',
+                'قوانین و کپی‌رایت': 'قوانین و کپی‌رایت',
+                'تماس با ما': 'تماس با ما',
+                
+                // محتوا
+                'به KPU GeoLab خوش آمدید': 'به KPU GeoLab خوش آمدید',
+                'پروژه KPU GeoLab یک ابتکار دیجیتالی و علمی است که با هدف ایجاد یک مرکز آنلاین برای معلومات، آموزش و تحقیق در بخش زمین‌شناسی و معادن ایجاد شده است.': 'پروژه KPU GeoLab یک ابتکار دیجیتالی و علمی است که با هدف ایجاد یک مرکز آنلاین برای معلومات، آموزش و تحقیق در بخش زمین‌شناسی و معادن ایجاد شده است.',
+                'این سیستم به عنوان یک پلتفورم جامع، دسترسی به داده‌های زمین‌شناسی، منابع معدنی و تحقیقات علمی را برای محصلین، استادان و پژوهشگران فراهم می‌کند.': 'این سیستم به عنوان یک پلتفورم جامع، دسترسی به داده‌های زمین‌شناسی، منابع معدنی و تحقیقات علمی را برای محصلین، استادان و پژوهشگران فراهم می‌کند.',
+                'شروع کنید': 'شروع کنید',
+                'دانلود بروشور': 'دانلود بروشور',
+                'در مورد ما': 'در مورد ما',
+                'این وب‌سایت نمایانگر تلاش پوهنتون پولی‌تخنیک برای نوسازی علمی و دیجیتالی‌سازی آموزش عالی در افغانستان است.': 'این وب‌سایت نمایانگر تلاش پوهنتون پولی‌تخنیک برای نوسازی علمی و دیجیتالی‌سازی آموزش عالی در افغانستان است.',
+                'ماموریت ما': 'ماموریت ما',
+                'ایجاد یک مرکز دیجیتالی جامع برای دسترسی آسان به اطلاعات زمین‌شناسی و معدنی افغانستان': 'ایجاد یک مرکز دیجیتالی جامع برای دسترسی آسان به اطلاعات زمین‌شناسی و معدنی افغانستان',
+                'اهداف پروژه': 'اهداف پروژه',
+                'اهداف اصلی پروژه KPU GeoLab عبارتند از:': 'اهداف اصلی پروژه KPU GeoLab عبارتند از:',
+                'فراهم‌سازی منابع آموزشی و تحقیقی برای محصلین و استادان': 'فراهم‌سازی منابع آموزشی و تحقیقی برای محصلین و استادان',
+                'معرفی دست‌آوردهای علمی فاکولته زمین‌شناسی': 'معرفی دست‌آوردهای علمی فاکولته زمین‌شناسی',
+                'ایجاد پایگاه معلومات زمین‌شناسی و معدنی افغانستان': 'ایجاد پایگاه معلومات زمین‌شناسی و معدنی افغانستان',
+                'تسهیل آموزش دیجیتالی و دسترسی به منابع علمی': 'تسهیل آموزش دیجیتالی و دسترسی به منابع علمی',
+                'ارتقای سطح تحقیقات علمی در بخش زمین‌شناسی': 'ارتقای سطح تحقیقات علمی در بخش زمین‌شناسی',
+                'ایجاد همکاری‌های علمی با نهادهای بین‌المللی': 'ایجاد همکاری‌های علمی با نهادهای بین‌المللی',
+                'مزایای پروژه': 'مزایای پروژه',
+                'پروژه KPU GeoLab مزایای متعددی برای جامعه علمی و ملی دارد:': 'پروژه KPU GeoLab مزایای متعددی برای جامعه علمی و ملی دارد:',
+                'ارزش ملی': 'ارزش ملی',
+                'سازمان‌دهی معلومات زمین‌شناسی افغانستان و ایجاد پایگاه داده ملی': 'سازمان‌دهی معلومات زمین‌شناسی افغانستان و ایجاد پایگاه داده ملی',
+                'اعتبار آکادمیک': 'اعتبار آکادمیک',
+                'تقویت جایگاه پوهنتون در سطح منطقه و جهان از طریق تحقیقات علمی': 'تقویت جایگاه پوهنتون در سطح منطقه و جهان از طریق تحقیقات علمی',
+                'تحقیقات مشترک': 'تحقیقات مشترک',
+                'ایجاد زمینه همکاری علمی با نهادهای بین‌المللی و مراکز تحقیقاتی': 'ایجاد زمینه همکاری علمی با نهادهای بین‌المللی و مراکز تحقیقاتی',
+                'تحول دیجیتالی': 'تحول دیجیتالی',
+                'مدرن‌سازی آموزش و تحقیق از طریق فناوری‌های دیجیتال': 'مدرن‌سازی آموزش و تحقیق از طریق فناوری‌های دیجیتال',
+                'مشاهده منابع': 'مشاهده منابع',
+                'بازگشت': 'بازگشت',
+                'منابع و امکانات': 'منابع و امکانات',
+                'در این بخش منابع آموزشی و تحقیقاتی در دسترس قرار خواهد گرفت:': 'در این بخش منابع آموزشی و تحقیقاتی در دسترس قرار خواهد گرفت:',
+                'کتاب‌ها و مقالات علمی زمین‌شناسی': 'کتاب‌ها و مقالات علمی زمین‌شناسی',
+                'نقشه‌های زمین‌شناسی دیجیتال': 'نقشه‌های زمین‌شناسی دیجیتال',
+                'داده‌های معدنی و ژئوشیمیایی': 'داده‌های معدنی و ژئوشیمیایی',
+                'گزارش‌های تحقیقاتی': 'گزارش‌های تحقیقاتی',
+                'ابزارهای تحلیل داده‌های زمین‌شناسی': 'ابزارهای تحلیل داده‌های زمین‌شناسی',
+                'بارگذاری منابع': 'بارگذاری منابع',
+                'تماس با ما': 'تماس با ما',
+                'اطلاعات تماس:': 'اطلاعات تماس:',
+                'آدرس: کابل، افغانستان': 'آدرس: کابل، افغانستان',
+                'ایمیل: geolab@kpu.edu.af': 'ایمیل: geolab@kpu.edu.af',
+                'تلفن: ۰۷۷۰۱۲۳۴۵۶': 'تلفن: ۰۷۷۰۱۲۳۴۵۶',
+                'ارسال پیام': 'ارسال پیام',
+                'صفحه اصلی': 'صفحه اصلی',
+                'بازگشت به خانه': 'بازگشت به خانه',
+                'فاکولتهٔ زمین‌شناسی و معادن – پوهنتون پولی‌تخنیک کابل': 'فاکولتهٔ زمین‌شناسی و معادن – پوهنتون پولی‌تخنیک کابل',
+                '© 2024 KPU GeoLab - تمام حقوق محفوظ است': '© 2024 KPU GeoLab - تمام حقوق محفوظ است',
+                'استفاده از مطالب این سایت تنها با ذکر منبع مجاز است': 'استفاده از مطالب این سایت تنها با ذکر منبع مجاز است',
+                
+                // بخش قوانین و کپی‌رایت
+                'قوانین و حقوق کپی‌رایت': 'قوانین و حقوق کپی‌رایت',
+                'رعایت حقوق مالکیت فکری و قوانین کپی‌رایت برای تمام کاربران سیستم الزامی است.': 'رعایت حقوق مالکیت فکری و قوانین کپی‌رایت برای تمام کاربران سیستم الزامی است.',
+                'مالکیت فکری آثار علمی': 'مالکیت فکری آثار علمی',
+                'کلیه آثار علمی تولید شده در چارچوب این سیستم تحت حمایت قوانین مالکیت فکری قرار دارند:': 'کلیه آثار علمی تولید شده در چارچوب این سیستم تحت حمایت قوانین مالکیت فکری قرار دارند:',
+                'مقالات و تحقیقات منتشر شده': 'مقالات و تحقیقات منتشر شده',
+                'نقشه‌ها و داده‌های زمین‌شناسی': 'نقشه‌ها و داده‌های زمین‌شناسی',
+                'نرم‌افزارها و ابزارهای توسعه داده شده': 'نرم‌افزارها و ابزارهای توسعه داده شده',
+                'بانک‌های اطلاعاتی و مجموعه داده‌ها': 'بانک‌های اطلاعاتی و مجموعه داده‌ها',
+                'مستندات و راهنماهای آموزشی': 'مستندات و راهنماهای آموزشی',
+                'قوانین استفاده از منابع': 'قوانین استفاده از منابع',
+                'استفاده از منابع موجود در این سیستم مشروط به رعایت شرایط زیر است:': 'استفاده از منابع موجود در این سیستم مشروط به رعایت شرایط زیر است:',
+                'ذکر منبع در هرگونه استفاده': 'ذکر منبع در هرگونه استفاده',
+                'عدم استفاده تجاری بدون مجوز': 'عدم استفاده تجاری بدون مجوز',
+                'عدم تغییر یا تحریف محتوا': 'عدم تغییر یا تحریف محتوا',
+                'رعایت حریم خصوصی اطلاعات': 'رعایت حریم خصوصی اطلاعات',
+                'پایبندی به اخلاق علمی': 'پایبندی به اخلاق علمی',
+                'سیاست انتشار و اشتراک‌گذاری': 'سیاست انتشار و اشتراک‌گذاری',
+                'انتشار و اشتراک‌گذاری نتایج تحقیقات باید مطابق با سیاست‌های زیر انجام شود:': 'انتشار و اشتراک‌گذاری نتایج تحقیقات باید مطابق با سیاست‌های زیر انجام شود:',
+                'اخذ مجوز از نویسندگان اصلی': 'اخذ مجوز از نویسندگان اصلی',
+                'رعایت حقوق ناشران': 'رعایت حقوق ناشران',
+                'ذکر کامل مراجع و منابع': 'ذکر کامل مراجع و منابع',
+                'رعایت پروتکل‌های اخلاق پژوهش': 'رعایت پروتکل‌های اخلاق پژوهش',
+                'افشای تعارض منافع احتمالی': 'افشای تعارض منافع احتمالی',
+                'هشدار مهم!': 'هشدار مهم!',
+                'تخلف از قوانین کپی‌رایت و سرقت علمی می‌تواند منجر به محرومیت از سیستم، اقدامات انضباطی و پیگرد قانونی شود.': 'تخلف از قوانین کپی‌رایت و سرقت علمی می‌تواند منجر به محرومیت از سیستم، اقدامات انضباطی و پیگرد قانونی شود.',
+                'مجازات‌های تخلف': 'مجازات‌های تخلف',
+                'در صورت تخلف از قوانین، مجازات‌های زیر اعمال خواهد شد:': 'در صورت تخلف از قوانین، مجازات‌های زیر اعمال خواهد شد:',
+                'تعلیق دسترسی به سیستم': 'تعلیق دسترسی به سیستم',
+                'ابطال نتایج تحقیقات': 'ابطال نتایج تحقیقات',
+                'گزارش به مراجع ذیصلاح': 'گزارش به مراجع ذیصلاح',
+                'پیگرد قانونی': 'پیگرد قانونی',
+                'جبران خسارات مالی و معنوی': 'جبران خسارات مالی و معنوی',
+                'گزارش تخلف': 'گزارش تخلف',
+                'کمیته نظارت بر اخلاق علمی': 'کمیته نظارت بر اخلاق علمی',
+                'برای گزارش تخلفات علمی و کپی‌رایت می‌توانید با کمیته نظارت تماس بگیرید:': 'برای گزارش تخلفات علمی و کپی‌رایت می‌توانید با کمیته نظارت تماس بگیرید:',
+                'ایمیل: ethics@kpu.edu.af': 'ایمیل: ethics@kpu.edu.af',
+                'تلفن: ۰۷۷۰۱۲۳۴۵۷': 'تلفن: ۰۷۷۰۱۲۳۴۵۷',
+                'ساعات کاری: شنبه تا چهارشنبه ۸:۰۰-۱۶:۰۰': 'ساعات کاری: شنبه تا چهارشنبه ۸:۰۰-۱۶:۰۰'
+            },
+            'ps': {
+                // پشتو ترجمه‌ها
+                'KPU GeoLab': 'KPU GeoLab',
+                'آزمایشگاه دیجیتالی زمین‌شناسی و معادن': 'د ځمکپوهنې او معادنو ډیجیټل لابراتوار',
+                'پوهنتون پولی‌تخنیک کابل': 'د کابل پولیتخنیک پوهنتون',
+                'صفحه اصلی': 'اصلي پاڼه',
+                'در مورد ما': 'زموږ په اړه',
+                'اهداف پروژه': 'د پروژې موخې',
+                'مزایای پروژه': 'د پروژې ګټې',
+                'منابع و امکانات': 'سرچینې او امکانات',
+                'قوانین و کپی‌رایت': 'قوانین او کاپي رایت',
+                'تماس با ما': 'زموږ سره اړیکه',
+                'به KPU GeoLab خوش آمدید': 'KPU GeoLab ته ښه راغلئ',
+                'شروع کنید': 'پیل کړئ',
+                'دانلود بروشور': 'بروشور ډاونلوډ کړئ'
+                // ... می‌توانید بقیه ترجمه‌ها را اضافه کنید
+            },
+            'en': {
+                // English translations
+                'KPU GeoLab': 'KPU GeoLab',
+                'آزمایشگاه دیجیتالی زمین‌شناسی و معادن': 'Digital Geology and Mining Laboratory',
+                'پوهنتون پولی‌تخنیک کابل': 'Kabul Polytechnic University',
+                'صفحه اصلی': 'Home',
+                'در مورد ما': 'About Us',
+                'اهداف پروژه': 'Project Objectives',
+                'مزایای پروژه': 'Project Benefits',
+                'منابع و امکانات': 'Resources and Facilities',
+                'قوانین و کپی‌رایت': 'Rules and Copyright',
+                'تماس با ما': 'Contact Us',
+                'به KPU GeoLab خوش آمدید': 'Welcome to KPU GeoLab',
+                'پروژه KPU GeoLab یک ابتکار دیجیتالی و علمی است که با هدف ایجاد یک مرکز آنلاین برای معلومات، آموزش و تحقیق در بخش زمین‌شناسی و معادن ایجاد شده است.': 'KPU GeoLab project is a digital and scientific initiative aimed at creating an online center for information, education and research in geology and mining.',
+                'این سیستم به عنوان یک پلتفورم جامع، دسترسی به داده‌های زمین‌شناسی، منابع معدنی و تحقیقات علمی را برای محصلین، استادان و پژوهشگران فراهم می‌کند.': 'This system serves as a comprehensive platform providing access to geological data, mineral resources and scientific research for students, professors and researchers.',
+                'شروع کنید': 'Get Started',
+                'دانلود بروشور': 'Download Brochure',
+                'این وب‌سایت نمایانگر تلاش پوهنتون پولی‌تخنیک برای نوسازی علمی و دیجیتالی‌سازی آموزش عالی در افغانستان است.': 'This website represents Kabul Polytechnic University\'s efforts for scientific modernization and digitalization of higher education in Afghanistan.',
+                'ماموریت ما': 'Our Mission',
+                'ایجاد یک مرکز دیجیتالی جامع برای دسترسی آسان به اطلاعات زمین‌شناسی و معدنی افغانستان': 'Creating a comprehensive digital center for easy access to Afghanistan\'s geological and mineral information',
+                'اهداف اصلی پروژه KPU GeoLab عبارتند از:': 'The main objectives of KPU GeoLab project are:',
+                'فراهم‌سازی منابع آموزشی و تحقیقی برای محصلین و استادان': 'Providing educational and research resources for students and professors',
+                'معرفی دست‌آوردهای علمی فاکولته زمین‌شناسی': 'Showcasing scientific achievements of the Geology Faculty',
+                'ایجاد پایگاه معلومات زمین‌شناسی و معدنی افغانستان': 'Creating Afghanistan geological and mineral database',
+                'تسهیل آموزش دیجیتالی و دسترسی به منابع علمی': 'Facilitating digital education and access to scientific resources',
+                'ارتقای سطح تحقیقات علمی در بخش زمین‌شناسی': 'Enhancing scientific research level in geology',
+                'ایجاد همکاری‌های علمی با نهادهای بین‌المللی': 'Establishing scientific collaborations with international institutions',
+                'پروژه KPU GeoLab مزایای متعددی برای جامعه علمی و ملی دارد:': 'KPU GeoLab project has multiple benefits for the scientific community and nation:',
+                'ارزش ملی': 'National Value',
+                'سازمان‌دهی معلومات زمین‌شناسی افغانستان و ایجاد پایگاه داده ملی': 'Organizing Afghanistan geological information and creating national database',
+                'اعتبار آکادمیک': 'Academic Credibility',
+                'تقویت جایگاه پوهنتون در سطح منطقه و جهان از طریق تحقیقات علمی': 'Strengthening university position at regional and global level through scientific research',
+                'تحقیقات مشترک': 'Joint Research',
+                'ایجاد زمینه همکاری علمی با نهادهای بین‌المللی و مراکز تحقیقاتی': 'Creating opportunities for scientific cooperation with international institutions and research centers',
+                'تحول دیجیتالی': 'Digital Transformation',
+                'مدرن‌سازی آموزش و تحقیق از طریق فناوری‌های دیجیتال': 'Modernizing education and research through digital technologies',
+                'مشاهده منابع': 'View Resources',
+                'بازگشت': 'Back',
+                'در این بخش منابع آموزشی و تحقیقاتی در دسترس قرار خواهد گرفت:': 'In this section, educational and research resources will be available:',
+                'کتاب‌ها و مقالات علمی زمین‌شناسی': 'Geology books and scientific articles',
+                'نقشه‌های زمین‌شناسی دیجیتال': 'Digital geological maps',
+                'داده‌های معدنی و ژئوشیمیایی': 'Mineral and geochemical data',
+                'گزارش‌های تحقیقاتی': 'Research reports',
+                'ابزارهای تحلیل داده‌های زمین‌شناسی': 'Geological data analysis tools',
+                'بارگذاری منابع': 'Load Resources',
+                'اطلاعات تماس:': 'Contact Information:',
+                'آدرس: کابل، افغانستان': 'Address: Kabul, Afghanistan',
+                'ایمیل: geolab@kpu.edu.af': 'Email: geolab@kpu.edu.af',
+                'تلفن: ۰۷۷۰۱۲۳۴۵۶': 'Phone: 0770123456',
+                'ارسال پیام': 'Send Message',
+                'صفحه اصلی': 'Home',
+                'بازگشت به خانه': 'Back to Home',
+                'فاکولتهٔ زمین‌شناسی و معادن – پوهنتون پولی‌تخنیک کابل': 'Faculty of Geology and Mining - Kabul Polytechnic University',
+                '© 2024 KPU GeoLab - تمام حقوق محفوظ است': '© 2024 KPU GeoLab - All rights reserved',
+                'استفاده از مطالب این سایت تنها با ذکر منبع مجاز است': 'Use of site content is only permitted with source attribution',
+                
+                // بخش قوانین و کپی‌رایت
+                'قوانین و حقوق کپی‌رایت': 'Copyright Rules and Regulations',
+                'رعایت حقوق مالکیت فکری و قوانین کپی‌رایت برای تمام کاربران سیستم الزامی است.': 'Compliance with intellectual property rights and copyright laws is mandatory for all system users.',
+                'مالکیت فکری آثار علمی': 'Intellectual Property of Scientific Works',
+                'کلیه آثار علمی تولید شده در چارچوب این سیستم تحت حمایت قوانین مالکیت فکری قرار دارند:': 'All scientific works produced within this system are protected by intellectual property laws:',
+                'مقالات و تحقیقات منتشر شده': 'Published articles and research',
+                'نقشه‌ها و داده‌های زمین‌شناسی': 'Maps and geological data',
+                'نرم‌افزارها و ابزارهای توسعه داده شده': 'Developed software and tools',
+                'بانک‌های اطلاعاتی و مجموعه داده‌ها': 'Databases and datasets',
+                'مستندات و راهنماهای آموزشی': 'Documentation and educational guides',
+                'قوانین استفاده از منابع': 'Resource Usage Rules',
+                'استفاده از منابع موجود در این سیستم مشروط به رعایت شرایط زیر است:': 'Use of resources in this system is subject to the following conditions:',
+                'ذکر منبع در هرگونه استفاده': 'Source attribution in any use',
+                'عدم استفاده تجاری بدون مجوز': 'No commercial use without permission',
+                'عدم تغییر یا تحریف محتوا': 'No modification or distortion of content',
+                'رعایت حریم خصوصی اطلاعات': 'Respect for information privacy',
+                'پایبندی به اخلاق علمی': 'Adherence to scientific ethics',
+                'سیاست انتشار و اشتراک‌گذاری': 'Publication and Sharing Policy',
+                'انتشار و اشتراک‌گذاری نتایج تحقیقات باید مطابق با سیاست‌های زیر انجام شود:': 'Publication and sharing of research results must comply with the following policies:',
+                'اخذ مجوز از نویسندگان اصلی': 'Obtaining permission from original authors',
+                'رعایت حقوق ناشران': 'Respecting publishers\' rights',
+                'ذکر کامل مراجع و منابع': 'Complete citation of references and sources',
+                'رعایت پروتکل‌های اخلاق پژوهش': 'Compliance with research ethics protocols',
+                'افشای تعارض منافع احتمالی': 'Disclosure of potential conflicts of interest',
+                'هشدار مهم!': 'Important Warning!',
+                'تخلف از قوانین کپی‌رایت و سرقت علمی می‌تواند منجر به محرومیت از سیستم، اقدامات انضباطی و پیگرد قانونی شود.': 'Violation of copyright laws and academic plagiarism can lead to system suspension, disciplinary actions and legal prosecution.',
+                'مجازات‌های تخلف': 'Violation Penalties',
+                'در صورت تخلف از قوانین، مجازات‌های زیر اعمال خواهد شد:': 'In case of rule violations, the following penalties will be applied:',
+                'تعلیق دسترسی به سیستم': 'System access suspension',
+                'ابطال نتایج تحقیقات': 'Cancellation of research results',
+                'گزارش به مراجع ذیصلاح': 'Reporting to competent authorities',
+                'پیگرد قانونی': 'Legal prosecution',
+                'جبران خسارات مالی و معنوی': 'Compensation for material and moral damages',
+                'گزارش تخلف': 'Report Violation',
+                'کمیته نظارت بر اخلاق علمی': 'Scientific Ethics Oversight Committee',
+                'برای گزارش تخلفات علمی و کپی‌رایت می‌توانید با کمیته نظارت تماس بگیرید:': 'To report scientific and copyright violations, you can contact the oversight committee:',
+                'ایمیل: ethics@kpu.edu.af': 'Email: ethics@kpu.edu.af',
+                'تلفن: ۰۷۷۰۱۲۳۴۵۷': 'Phone: 0770123457',
+                'ساعات کاری: شنبه تا چهارشنبه ۸:۰۰-۱۶:۰۰': 'Working hours: Saturday to Wednesday 8:00-16:00'
+            }
+        };
+
+        // تابع تغییر زبان
+        function changeLanguage(lang) {
+            // آپدیت دکمه‌های زبان
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // آپدیت جهت صفحه برای انگلیسی
+            if (lang === 'en') {
+                document.documentElement.dir = 'ltr';
+                document.documentElement.lang = 'en';
+            } else {
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = lang;
+            }
+
+            // آپدیت تمام متن‌ها
+            document.querySelectorAll('[data-lang]').forEach(element => {
+                const key = element.textContent.trim();
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            // افکت انیمیشن
+            document.body.classList.add('fade-in');
+            setTimeout(() => {
+                document.body.classList.remove('fade-in');
+            }, 800);
+        }
+
+        // تابع نمایش بخش‌ها
+        function showSection(sectionId) {
+            // مخفی کردن تمام بخش‌ها
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // نمایش بخش انتخاب شده
+            document.getElementById(sectionId).classList.add('active');
+            
+            // آپدیت دکمه‌های ناوبری
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // پیدا کردن دکمه مربوط به بخش فعلی و فعال کردن آن
+            document.querySelector(`.nav-btn[data-section="${sectionId}"]`).classList.add('active');
+            
+            // اسکرول به بالا برای دیدن محتوا
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // تابع شبیه‌سازی بارگذاری منابع
+        function loadResources() {
+            alert('منابع در حال بارگذاری هستند...');
+        }
+
+        // تابع شبیه‌سازی دانلود بروشور
+        function downloadBrochure() {
+            alert('بروشور پروژه در حال دانلود است...');
+        }
+
+        // تابع شبیه‌سازی ارسال پیام
+        function sendMessage() {
+            alert('پیام شما با موفقیت ارسال شد!');
+        }
+
+        // اضافه کردن event listener به دکمه‌های ناوبری
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const sectionId = this.getAttribute('data-section');
+                showSection(sectionId);
+            });
+        });
+
+        // مقداردهی اولیه - نمایش صفحه اصلی
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+        });
+    </script>
+</body>
+</html>
